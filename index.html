@@ -24,26 +24,8 @@
     .nav-menu {
       display: none;
     }
-    .nav-menu.active {
-      display: flex;
-      flex-direction: column;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background-color: #2563eb;
-      padding: 1rem;
-    }
-    @media (min-width: 768px) {
-      .nav-menu {
-        display: flex;
-        flex-direction: row;
-      }
-      .nav-menu.active {
-        display: flex;
-        position: static;
-        padding: 0;
-      }
+    .nav-menu.open {
+      display: block;
     }
   </style>
 </head>
@@ -53,18 +35,21 @@
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16">
         <h1 class="text-xl font-bold title-font">LBV RRHH</h1>
-        <div class="md:hidden">
-          <button id="menu-toggle" class="text-white focus:outline-none">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
-            </svg>
-          </button>
+        <div class="hidden md:flex space-x-4">
+          <a href="#form" class="hover:bg-blue-700 px-3 py-2 rounded-md">Formulario</a>
+          <a href="#preview" class="hover:bg-blue-700 px-3 py-2 rounded-md">Vista Previa</a>
+          <a href="#admin" class="hover:bg-blue-700 px-3 py-2 rounded-md" onclick="showSection('admin', event)">Admin</a>
         </div>
-        <div id="nav-menu" class="nav-menu">
-          <a href="#form" class="hover:bg-blue-700 px-3 py-2 rounded-md block" onclick="showSection('form', event)">Formulario</a>
-          <a href="#preview" class="hover:bg-blue-700 px-3 py-2 rounded-md block" onclick="showSection('preview', event)">Vista Previa</a>
-          <a href="#admin" class="hover:bg-blue-700 px-3 py-2 rounded-md block" onclick="showSection('admin', event)">Admin</a>
-        </div>
+        <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+          </svg>
+        </button>
+      </div>
+      <div id="nav-menu" class="nav-menu md:hidden bg-blue-600 px-4 pb-4">
+        <a href="#form" class="block hover:bg-blue-700 px-3 py-2 rounded-md">Formulario</a>
+        <a href="#preview" class="block hover:bg-blue-700 px-3 py-2 rounded-md">Vista Previa</a>
+        <a href="#admin" class="block hover:bg-blue-700 px-3 py-2 rounded-md" onclick="showSection('admin', event)">Admin</a>
       </div>
     </div>
   </nav>
@@ -79,9 +64,80 @@
 
   <!-- Form Section -->
   <section id="form" class="py-20 bg-white">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+    <div class="max-w-4xl mx-auto px-4">
       <h2 class="text-3xl font-bold text-center mb-12 title-font">Datos Personales</h2>
       
       <!-- Personal Info -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
-        <input type="text" id="name" placeholder="Nombre Completo" class="p-3 border border-gray-300
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <input type="text" id="name" placeholder="Nombre Completo" class="p-3 border border-gray-300 rounded-md">
+        <input type="email" id="email" placeholder="Correo Electrónico" class="p-3 border border-gray-300 rounded-md">
+        <input type="tel" id="phone" placeholder="Teléfono" class="p-3 border border-gray-300 rounded-md">
+        <input type="text" id="address" placeholder="Dirección" class="p-3 border border-gray-300 rounded-md">
+        <input type="date" id="birthdate" placeholder="Fecha de Nacimiento" class="p-3 border border-gray-300 rounded-md">
+        <input type="text" id="linkedin" placeholder="LinkedIn (opcional)" class="p-3 border border-gray-300 rounded-md">
+      </div>
+
+      <!-- Education -->
+      <h3 class="text-2xl font-semibold mb-4">Educación</h3>
+      <div id="education-container" class="space-y-4 mb-8">
+        <div class="flex gap-4">
+          <input type="text" placeholder="Título (ej. Licenciatura en Administración)" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <input type="text" placeholder="Institución" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <input type="text" placeholder="Año de Graduación" class="w-24 p-3 border border-gray-300 rounded-md">
+          <button type="button" onclick="removeEducation(this)" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
+        </div>
+      </div>
+      <button type="button" onclick="addEducation()" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-8">Agregar Educación</button>
+
+      <!-- Experience -->
+      <h3 class="text-2xl font-semibold mb-4">Experiencia Laboral</h3>
+      <div id="experience-container" class="space-y-4 mb-8">
+        <div class="flex gap-4">
+          <input type="text" placeholder="Puesto" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <input type="text" placeholder="Empresa" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <input type="text" placeholder="Período (ej. 2020-2023)" class="w-32 p-3 border border-gray-300 rounded-md">
+          <button type="button" onclick="removeExperience(this)" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
+        </div>
+      </div>
+      <button type="button" onclick="addExperience()" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-8">Agregar Experiencia</button>
+
+      <!-- Courses -->
+      <h3 class="text-2xl font-semibold mb-4">Cursos Realizados</h3>
+      <div id="courses-container" class="space-y-4 mb-8">
+        <div class="flex gap-4">
+          <input type="text" placeholder="Nombre del Curso (ej. Marketing Digital)" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <input type="text" placeholder="Institución" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <input type="text" placeholder="Año de Finalización" class="w-24 p-3 border border-gray-300 rounded-md">
+          <button type="button" onclick="removeCourse(this)" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
+        </div>
+      </div>
+      <button type="button" onclick="addCourse()" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-8">Agregar Curso</button>
+
+      <!-- Skills -->
+      <h3 class="text-2xl font-semibold mb-4">Habilidades (mínimo 3 habilidades)</h3>
+      <div id="skills-container" class="space-y-4 mb-8">
+        <div class="flex gap-4">
+          <input type="text" placeholder="Habilidad (ej. JavaScript)" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <button type="button" onclick="removeSkill(this)" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
+        </div>
+      </div>
+      <button type="button" onclick="addSkill()" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-8">Agregar Habilidad</button>
+
+      <button onclick="generateResume()" class="w-full bg-green-600 text-white py-4 rounded-md font-semibold hover:bg-green-700">Enviar respuestas</button>
+    </div>
+  </section>
+
+  <!-- Preview Section -->
+  <section id="preview" class="py-20 bg-gray-100 hidden">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12 title-font">Vista Previa del Currículum</h2>
+      <div id="resume-preview" class="bg-white p-8 rounded-lg shadow-lg"></div>
+      <div class="text-center mt-8 space-x-4">
+        <button onclick="downloadPDF()" class="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700">Descargar PDF</button>
+        <button onclick="togglePreview()" class="bg-gray-500 text-white px-6 py-3 rounded-md hover:bg-gray-600">Editar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Section -->
+  <section id="admin" class="py-
