@@ -38,7 +38,6 @@
         <h1 class="text-xl font-bold title-font">LBV RRHH</h1>
         <div class="hidden md:flex space-x-4">
           <a href="#form" class="hover:bg-blue-700 px-3 py-2 rounded-md">Formulario</a>
-          <a href="#preview" class="hover:bg-blue-700 px-3 py-2 rounded-md">Vista Previa</a>
           <a href="#admin" class="hover:bg-blue-700 px-3 py-2 rounded-md" onclick="showAdminSection(event)">Admin</a>
         </div>
         <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
@@ -49,7 +48,6 @@
       </div>
       <div id="nav-menu" class="nav-menu md:hidden bg-blue-600 px-4 pb-4">
         <a href="#form" class="block hover:bg-blue-700 px-3 py-2 rounded-md">Formulario</a>
-        <a href="#preview" class="block hover:bg-blue-700 px-3 py-2 rounded-md">Vista Previa</a>
         <a href="#admin" class="block hover:bg-blue-700 px-3 py-2 rounded-md" onclick="showAdminSection(event)">Admin</a>
       </div>
     </div>
@@ -551,6 +549,12 @@
       // Habilidades
       const skillInputs = document.querySelectorAll('#skills-container input');
       const skills = Array.from(skillInputs).map(input => input.value).filter(skill => skill.trim());
+
+      // Validación mínima de 3 habilidades
+      if (skills.length < 3) {
+        alert('Debe agregar al menos 3 habilidades.');
+        return;
+      }
 
       // Guardar respuesta en localStorage
       const responseData = {
