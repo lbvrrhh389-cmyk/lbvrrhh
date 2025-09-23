@@ -1,362 +1,194 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LBV RRHH · Constructor de Currículum</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LBV RRHH - Constructor de Currículum</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- html2pdf.js para exportar a PDF -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <!-- html2pdf.js CDN for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Google Fonts: Playfair Display for elegant titles -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   <style>
-    .title-font { font-family: 'Playfair Display', serif; }
-    html { scroll-behavior: smooth; }
-    .hero-image { width: 100%; height: 100vh; object-fit: cover; }
+    .title-font {
+      font-family: 'Playfair Display', serif;
+    }
+    .smooth-scroll {
+      scroll-behavior: smooth;
+    }
+    .hero-image {
+      width: 100%;
+      height: 100vh;
+      object-fit: cover;
+    }
   </style>
 </head>
-<body class="font-sans text-gray-800 bg-gray-100">
+<body class="font-sans text-gray-800 bg-gray-100 smooth-scroll">
   <!-- Navbar -->
-  <nav class="bg-blue-600 text-white fixed w-full top-0 z-20 shadow-lg">
+  <nav class="bg-blue-600 text-white fixed w-full top-0 z-10 shadow-lg">
     <div class="max-w-6xl mx-auto px-4">
       <div class="flex justify-between items-center h-16">
         <h1 class="text-xl font-bold title-font">LBV RRHH</h1>
-        <div class="space-x-2 sm:space-x-4">
+        <div class="space-x-4">
           <a href="#form" class="hover:bg-blue-700 px-3 py-2 rounded-md">Formulario</a>
-          <a href="#preview" class="hover:bg-blue-700 px-3 py-2 rounded-md" onclick="event.preventDefault();showSection('preview')">Vista Previa</a>
-          <a href="#admin" class="hover:bg-blue-700 px-3 py-2 rounded-md" onclick="event.preventDefault();showSection('admin')">Admin</a>
+          <a href="#preview" class="hover:bg-blue-700 px-3 py-2 rounded-md">Vista Previa</a>
+          <a href="#admin" class="hover:bg-blue-700 px-3 py-2 rounded-md" onclick="showAdminSection(event)">Admin</a>
         </div>
       </div>
     </div>
   </nav>
 
-  <!-- Hero -->
+  <!-- Hero Section with Image -->
   <section class="min-h-screen flex items-center justify-center pt-16 relative">
-    <img src="images/lbv-hero.jpg" alt="LBV RRHH" class="hero-image" onerror="this.style.display='none'" />
+    <img src="images/lbv-hero.jpg" alt="LBV RRHH Hero Image" class="hero-image" />
     <div class="absolute text-center max-w-4xl mx-auto px-4">
       <a href="#form" class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-200">Comenzar Ahora</a>
     </div>
   </section>
 
-  <!-- Formulario -->
+  <!-- Form Section -->
   <section id="form" class="py-20 bg-white">
     <div class="max-w-4xl mx-auto px-4">
       <h2 class="text-3xl font-bold text-center mb-12 title-font">Datos Personales</h2>
+      
+      <!-- Personal Info -->
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <input type="text" id="name" placeholder="Nombre Completo" class="p-3 border border-gray-300 rounded-md">
+        <input type="email" id="email" placeholder="Correo Electrónico" class="p-3 border border-gray-300 rounded-md">
+        <input type="tel" id="phone" placeholder="Teléfono" class="p-3 border border-gray-300 rounded-md">
+        <input type="text" id="address" placeholder="Dirección" class="p-3 border border-gray-300 rounded-md">
+        <input type="date" id="birthdate" placeholder="Fecha de Nacimiento" class="p-3 border border-gray-300 rounded-md">
+        <input type="text" id="linkedin" placeholder="LinkedIn (opcional)" class="p-3 border border-gray-300 rounded-md">
+      </div>
 
-      <form id="cv-form" onsubmit="event.preventDefault(); generateResume();">
-        <!-- Datos personales -->
-        <div class="grid md:grid-cols-2 gap-6 mb-8">
-          <input type="text" id="name" name="name" placeholder="Nombre Completo" class="p-3 border border-gray-300 rounded-md" required />
-          <input type="email" id="email" name="email" placeholder="Correo Electrónico" class="p-3 border border-gray-300 rounded-md" required />
-          <input type="tel" id="phone" name="phone" placeholder="Teléfono" class="p-3 border border-gray-300 rounded-md" required />
-          <input type="text" id="address" name="address" placeholder="Dirección" class="p-3 border border-gray-300 rounded-md" />
-          <input type="date" id="birthdate" name="birthdate" placeholder="Fecha de Nacimiento" class="p-3 border border-gray-300 rounded-md" />
-          <input type="url" id="linkedin" name="linkedin" placeholder="LinkedIn (opcional)" class="p-3 border border-gray-300 rounded-md" />
+      <!-- Education -->
+      <h3 class="text-2xl font-semibold mb-4">Educación</h3>
+      <div id="education-container" class="space-y-4 mb-8">
+        <div class="flex gap-4">
+          <input type="text" placeholder="Título (ej. Licenciatura en Administración)" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <input type="text" placeholder="Institución" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <input type="text" placeholder="Año de Graduación" class="w-24 p-3 border border-gray-300 rounded-md">
+          <button type="button" onclick="removeEducation(this)" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
         </div>
+      </div>
+      <button type="button" onclick="addEducation()" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-8">Agregar Educación</button>
 
-        <!-- Educación -->
-        <h3 class="text-2xl font-semibold mb-4">Educación</h3>
-        <div id="education-container" class="space-y-4 mb-8"></div>
-        <button type="button" onclick="addEducation()" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-8">Agregar Educación</button>
+      <!-- Experience -->
+      <h3 class="text-2xl font-semibold mb-4">Experiencia Laboral</h3>
+      <div id="experience-container" class="space-y-4 mb-8">
+        <div class="flex gap-4">
+          <input type="text" placeholder="Puesto" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <input type="text" placeholder="Empresa" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <input type="text" placeholder="Período (ej. 2020-2023)" class="w-32 p-3 border border-gray-300 rounded-md">
+          <button type="button" onclick="removeExperience(this)" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
+        </div>
+      </div>
+      <button type="button" onclick="addExperience()" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-8">Agregar Experiencia</button>
 
-        <!-- Experiencia -->
-        <h3 class="text-2xl font-semibold mb-4">Experiencia Laboral</h3>
-        <div id="experience-container" class="space-y-4 mb-8"></div>
-        <button type="button" onclick="addExperience()" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-8">Agregar Experiencia</button>
+      <!-- Courses -->
+      <h3 class="text-2xl font-semibold mb-4">Cursos Realizados</h3>
+      <div id="courses-container" class="space-y-4 mb-8">
+        <div class="flex gap-4">
+          <input type="text" placeholder="Nombre del Curso (ej. Marketing Digital)" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <input type="text" placeholder="Institución" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <input type="text" placeholder="Año de Finalización" class="w-24 p-3 border border-gray-300 rounded-md">
+          <button type="button" onclick="removeCourse(this)" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
+        </div>
+      </div>
+      <button type="button" onclick="addCourse()" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-8">Agregar Curso</button>
 
-        <!-- Cursos -->
-        <h3 class="text-2xl font-semibold mb-4">Cursos Realizados</h3>
-        <div id="courses-container" class="space-y-4 mb-8"></div>
-        <button type="button" onclick="addCourse()" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-8">Agregar Curso</button>
+      <!-- Skills -->
+      <h3 class="text-2xl font-semibold mb-4">Habilidades (mínimo 3 habilidades)</h3>
+      <div id="skills-container" class="space-y-4 mb-8">
+        <div class="flex gap-4">
+          <input type="text" placeholder="Habilidad (ej. JavaScript)" class="flex-1 p-3 border border-gray-300 rounded-md">
+          <button type="button" onclick="removeSkill(this)" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
+        </div>
+      </div>
+      <button type="button" onclick="addSkill()" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-8">Agregar Habilidad</button>
 
-        <!-- Habilidades -->
-        <h3 class="text-2xl font-semibold mb-4">Habilidades (mínimo 3)</h3>
-        <div id="skills-container" class="space-y-4 mb-8"></div>
-        <button type="button" onclick="addSkill()" class="bg-blue-600 text-white px-4 py-2 rounded-md mb-8">Agregar Habilidad</button>
-
-        <button type="submit" class="w-full bg-green-600 text-white py-4 rounded-md font-semibold hover:bg-green-700">Enviar respuestas</button>
-      </form>
+      <button onclick="generateResume()" class="w-full bg-green-600 text-white py-4 rounded-md font-semibold hover:bg-green-700">Enviar respuestas</button>
     </div>
   </section>
 
-  <!-- Vista previa -->
+  <!-- Preview Section -->
   <section id="preview" class="py-20 bg-gray-100 hidden">
     <div class="max-w-4xl mx-auto px-4">
       <h2 class="text-3xl font-bold text-center mb-12 title-font">Vista Previa del Currículum</h2>
       <div id="resume-preview" class="bg-white p-8 rounded-lg shadow-lg"></div>
       <div class="text-center mt-8 space-x-4">
         <button onclick="downloadPDF()" class="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700">Descargar PDF</button>
-        <button onclick="showSection('form')" class="bg-gray-500 text-white px-6 py-3 rounded-md hover:bg-gray-600">Editar</button>
+        <button onclick="togglePreview()" class="bg-gray-500 text-white px-6 py-3 rounded-md hover:bg-gray-600">Editar</button>
       </div>
     </div>
   </section>
 
-  <!-- Admin -->
+  <!-- Admin Section -->
   <section id="admin" class="py-20 bg-white hidden">
     <div class="max-w-6xl mx-auto px-4">
       <h2 class="text-3xl font-bold text-center mb-12 title-font">Panel de Administración</h2>
-
-      <!-- Login -->
+      
+      <!-- Login Form -->
       <div id="admin-login" class="max-w-md mx-auto mb-8">
         <div class="bg-gray-50 p-6 rounded-lg shadow-md">
           <h3 class="text-xl font-semibold text-center mb-6">Iniciar Sesión</h3>
           <div class="mb-4">
             <label for="admin-username" class="block text-sm font-medium text-gray-700">Usuario</label>
-            <input type="text" id="admin-username" class="mt-1 block w-full p-3 border border-gray-300 rounded-md" />
+            <input type="text" id="admin-username" class="mt-1 block w-full p-3 border border-gray-300 rounded-md">
           </div>
           <div class="mb-4">
             <label for="admin-password" class="block text-sm font-medium text-gray-700">Contraseña</label>
-            <input type="password" id="admin-password" class="mt-1 block w-full p-3 border border-gray-300 rounded-md" />
+            <input type="password" id="admin-password" class="mt-1 block w-full p-3 border border-gray-300 rounded-md">
           </div>
           <button onclick="adminLogin()" class="w-full bg-blue-600 text-white px-4 py-3 rounded-md hover:bg-blue-700">Iniciar Sesión</button>
-          <!-- ⚠️ PRODUCCIÓN: mover la autenticación al servidor -->
         </div>
       </div>
 
-      <!-- Respuestas -->
+      <!-- Responses List (Hidden until login) -->
       <div id="admin-responses" class="hidden">
-        <div class="flex items-center justify-between mb-6">
-          <h3 class="text-2xl font-semibold">Respuestas de Clientes</h3>
-          <button onclick="downloadAdminCSV()" class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700">Descargar CSV</button>
-        </div>
+        <h3 class="text-2xl font-semibold mb-6">Respuestas de Clientes</h3>
         <div id="responses-list" class="space-y-6"></div>
+        <button onclick="downloadAdminExcel()" class="mt-8 bg-green-600 text-white px-6 py-3 rounded-md hover:bg-green-700">Descargar Excel de Respuestas</button>
       </div>
     </div>
   </section>
 
   <script>
-    // ===== Utilidades =====
-    const $ = (sel, ctx = document) => ctx.querySelector(sel);
-    const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-    const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
+    let educationCount = 1;
+    let experienceCount = 1;
+    let coursesCount = 1;
+    let skillsCount = 1;
 
-    const STORAGE_KEY = 'lbv_responses';
-    const ADMIN_CREDENTIALS = { username: 'admin', password: 'lbv2025secure' }; // ⚠️ Solo demo
+    // Credenciales de administrador (cámbialas a algo que solo tú conozcas)
+    const ADMIN_CREDENTIALS = {
+      username: 'admin',
+      password: 'lbv2025secure'
+    };
 
-    const emptyMsg = (text) => `<p class="text-gray-500 italic">${esc(text)}</p>`;
-
-    function showSection(id) {
-      // Oculta todo y muestra la sección solicitada
-      ['form','preview','admin'].forEach(sec => {
-        const el = document.getElementById(sec);
-        if (!el) return;
-        if (sec === id) el.classList.remove('hidden'); else el.classList.add('hidden');
-      });
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    // Función para mostrar la sección de admin
+    function showAdminSection(event) {
+      event.preventDefault(); // Evita el comportamiento por defecto del enlace
+      const adminSection = document.getElementById('admin');
+      adminSection.classList.remove('hidden');
+      adminSection.scrollIntoView({ behavior: 'smooth' });
     }
 
-    // ===== Bloques dinámicos =====
-    function fieldRow(fields) {
-      const div = document.createElement('div');
-      div.className = 'flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4';
-      div.innerHTML = fields.map(f => `
-        <input type="text" placeholder="${esc(f.placeholder)}" class="flex-1 p-3 border border-gray-300 rounded-md" ${f.size ? `style="max-width:${esc(f.size)}"` : ''} />
-      `).join('') + `
-        <button type="button" class="bg-red-500 text-white px-4 py-3 rounded-md self-start" onclick="this.parentElement.remove()">Eliminar</button>
-      `;
-      return div;
+    // Mostrar sección de admin si se accede con #admin en la URL
+    if (window.location.hash === '#admin') {
+      document.getElementById('admin').classList.remove('hidden');
     }
 
-    function addEducation() {
-      const container = document.getElementById('education-container');
-      container.appendChild(fieldRow([
-        { placeholder: 'Título (ej. Licenciatura en Administración)' },
-        { placeholder: 'Institución' },
-        { placeholder: 'Año de Graduación', size: '10rem' }
-      ]));
-    }
-
-    function addExperience() {
-      const container = document.getElementById('experience-container');
-      container.appendChild(fieldRow([
-        { placeholder: 'Puesto' },
-        { placeholder: 'Empresa' },
-        { placeholder: 'Período (ej. 2020-2023)', size: '12rem' }
-      ]));
-    }
-
-    function addCourse() {
-      const container = document.getElementById('courses-container');
-      container.appendChild(fieldRow([
-        { placeholder: 'Nombre del Curso (ej. Marketing Digital)' },
-        { placeholder: 'Institución' },
-        { placeholder: 'Año de Finalización', size: '10rem' }
-      ]));
-    }
-
-    function addSkill() {
-      const container = document.getElementById('skills-container');
-      const div = document.createElement('div');
-      div.className = 'flex gap-4';
-      div.innerHTML = `
-        <input type="text" placeholder="Habilidad (ej. JavaScript)" class="flex-1 p-3 border border-gray-300 rounded-md" />
-        <button type="button" onclick="this.parentElement.remove()" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
-      `;
-      container.appendChild(div);
-    }
-
-    // Añadir filas iniciales mínimas
-    addEducation();
-    addExperience();
-    addCourse();
-    for (let i = 0; i < 3; i++) addSkill();
-
-    // ===== Persistencia =====
-    function getResponses() { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
-    function setResponses(arr) { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
-
-    // ===== Renderizado de CV =====
-    function renderResume(data) {
-      const eduHTML = data.education.length
-        ? data.education.map(ed => `
-            <div class="mb-4">
-              <h3 class="font-semibold">${esc(ed.title)}</h3>
-              <p class="text-gray-600">${esc(ed.institution)}${ed.year ? ' - ' + esc(ed.year) : ''}</p>
-            </div>`).join('')
-        : emptyMsg('No se agregó educación');
-
-      const expHTML = data.experience.length
-        ? data.experience.map(exp => `
-            <div class="mb-4">
-              <h3 class="font-semibold">${esc(exp.position)}</h3>
-              <p class="text-gray-600">${esc(exp.company)}${exp.period ? ' - ' + esc(exp.period) : ''}</p>
-            </div>`).join('')
-        : emptyMsg('No se agregó experiencia');
-
-      const courseHTML = data.courses.length
-        ? data.courses.map(c => `
-            <div class="mb-4">
-              <h3 class="font-semibold">${esc(c.name)}</h3>
-              <p class="text-gray-600">${esc(c.institution)}${c.year ? ' - ' + esc(c.year) : ''}</p>
-            </div>`).join('')
-        : emptyMsg('No se agregaron cursos');
-
-      const skillsHTML = data.skills.length
-        ? `<div class="flex flex-wrap gap-2">${data.skills.map(s => `<span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">${esc(s)}</span>`).join('')}</div>`
-        : emptyMsg('No se agregaron habilidades');
-
-      return `
-        <div class="resume">
-          <header class="text-center border-b-2 border-gray-300 pb-4 mb-8">
-            <h1 class="text-3xl font-bold title-font">${esc(data.name) || 'Nombre'}</h1>
-            <p class="text-gray-600">${[data.email, data.phone, data.address].filter(Boolean).map(esc).join(' | ')}${data.birthdate ? ' | Fecha de Nacimiento: ' + esc(data.birthdate) : ''}</p>
-            ${data.linkedin ? `<p class="text-gray-600">${esc(data.linkedin)}</p>` : ''}
-          </header>
-          <section class="mb-8">
-            <h2 class="text-2xl font-semibold mb-4 title-font">Educación</h2>
-            ${eduHTML}
-          </section>
-          <section class="mb-8">
-            <h2 class="text-2xl font-semibold mb-4 title-font">Experiencia Laboral</h2>
-            ${expHTML}
-          </section>
-          <section class="mb-8">
-            <h2 class="text-2xl font-semibold mb-4 title-font">Cursos Realizados</h2>
-            ${courseHTML}
-          </section>
-          <section>
-            <h2 class="text-2xl font-semibold mb-4 title-font">Habilidades</h2>
-            ${skillsHTML}
-          </section>
-        </div>
-      `;
-    }
-
-    // ===== Lectura de inputs =====
-    function collectTriplets(containerSel) {
-      const inputs = $$(containerSel + ' input');
-      const arr = [];
-      for (let i = 0; i < inputs.length; i += 3) {
-        const a = inputs[i]?.value.trim();
-        const b = inputs[i+1]?.value.trim();
-        const c = inputs[i+2]?.value.trim();
-        if (a) arr.push({ title: a, institution: b || '', year: c || '' });
-      }
-      return arr;
-    }
-
-    function collectExperience() {
-      const inputs = $$('#experience-container input');
-      const arr = [];
-      for (let i = 0; i < inputs.length; i += 3) {
-        const a = inputs[i]?.value.trim();
-        const b = inputs[i+1]?.value.trim();
-        const c = inputs[i+2]?.value.trim();
-        if (a) arr.push({ position: a, company: b || '', period: c || '' });
-      }
-      return arr;
-    }
-
-    function collectCourses() {
-      const inputs = $$('#courses-container input');
-      const arr = [];
-      for (let i = 0; i < inputs.length; i += 3) {
-        const a = inputs[i]?.value.trim();
-        const b = inputs[i+1]?.value.trim();
-        const c = inputs[i+2]?.value.trim();
-        if (a) arr.push({ name: a, institution: b || '', year: c || '' });
-      }
-      return arr;
-    }
-
-    function collectSkills() {
-      return $$('#skills-container input').map(i => i.value.trim()).filter(Boolean);
-    }
-
-    // ===== Acciones principales =====
-    function generateResume() {
-      // Validaciones mínimas
-      const skills = collectSkills();
-      if (skills.length < 3) {
-        alert('Agrega al menos 3 habilidades.');
-        return;
-      }
-
-      const data = {
-        name: $('#name').value.trim(),
-        email: $('#email').value.trim(),
-        phone: $('#phone').value.trim(),
-        address: $('#address').value.trim(),
-        birthdate: $('#birthdate').value,
-        linkedin: $('#linkedin').value.trim(),
-        education: collectTriplets('#education-container'),
-        experience: collectExperience(),
-        courses: collectCourses(),
-        skills,
-        timestamp: new Date().toISOString()
-      };
-
-      const responses = getResponses();
-      responses.push(data);
-      setResponses(responses);
-
-      $('#resume-preview').innerHTML = renderResume(data);
-      showSection('preview');
-      alert('Respuestas enviadas. CV generado.');
-    }
-
-    function downloadPDF() {
-      const element = document.getElementById('resume-preview');
-      if (!window.html2pdf) {
-        alert('Librería de PDF no cargada. Reintenta en unos segundos.');
-        return;
-      }
-      const opt = {
-        margin: 0.5,
-        filename: 'curriculum.pdf',
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
-        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-      };
-      window.html2pdf().set(opt).from(element).save();
-    }
-
-    // ===== Admin =====
+    // Función para iniciar sesión como administrador
     function adminLogin() {
-      const username = $('#admin-username').value;
-      const password = $('#admin-password').value;
+      const username = document.getElementById('admin-username').value;
+      const password = document.getElementById('admin-password').value;
+      const adminSection = document.getElementById('admin');
+      const adminLogin = document.getElementById('admin-login');
+      const adminResponses = document.getElementById('admin-responses');
+
       if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
-        $('#admin-login').classList.add('hidden');
-        $('#admin-responses').classList.remove('hidden');
+        adminLogin.classList.add('hidden');
+        adminResponses.classList.remove('hidden');
         loadResponses();
         alert('Inicio de sesión exitoso.');
       } else {
@@ -364,116 +196,446 @@
       }
     }
 
+    // Función para cargar y mostrar respuestas
     function loadResponses() {
-      const responses = getResponses();
-      const list = $('#responses-list');
-      list.innerHTML = '';
-      if (!responses.length) {
-        list.innerHTML = '<p class="text-gray-500 text-center">No hay respuestas de clientes aún.</p>';
+      const responses = JSON.parse(localStorage.getItem('lbv_responses') || '[]');
+      const listContainer = document.getElementById('responses-list');
+      listContainer.innerHTML = '';
+
+      if (responses.length === 0) {
+        listContainer.innerHTML = '<p class="text-gray-500 text-center">No hay respuestas de clientes aún.</p>';
         return;
       }
 
-      responses.forEach((r, i) => {
-        const wrap = document.createElement('div');
-        wrap.className = 'bg-gray-50 p-6 rounded-lg shadow-md border-l-4 border-blue-500';
-        wrap.innerHTML = `
-          <h4 class="text-xl font-semibold mb-2">Respuesta #${i + 1} - ${esc(r.name || 'Sin nombre')}</h4>
-          <p class="text-gray-600 mb-2"><strong>Email:</strong> ${esc(r.email || '—')}</p>
-          <p class="text-gray-600 mb-2"><strong>Teléfono:</strong> ${esc(r.phone || '—')}</p>
-          <p class="text-gray-600 mb-2"><strong>Dirección:</strong> ${esc(r.address || '—')}</p>
-          <p class="text-gray-600 mb-2"><strong>Fecha de Nacimiento:</strong> ${esc(r.birthdate || '—')}</p>
-          <p class="text-gray-600 mb-2"><strong>LinkedIn:</strong> ${esc(r.linkedin || '—')}</p>
-
+      responses.forEach((response, index) => {
+        const responseDiv = document.createElement('div');
+        responseDiv.className = 'bg-gray-50 p-6 rounded-lg shadow-md border-l-4 border-blue-500';
+        responseDiv.innerHTML = `
+          <h4 class="text-xl font-semibold mb-2">Respuesta #${index + 1} - ${response.name || 'Sin nombre'}</h4>
+          <p class="text-gray-600 mb-2"><strong>Email:</strong> ${response.email || 'No proporcionado'}</p>
+          <p class="text-gray-600 mb-2"><strong>Teléfono:</strong> ${response.phone || 'No proporcionado'}</p>
+          <p class="text-gray-600 mb-2"><strong>Dirección:</strong> ${response.address || 'No proporcionado'}</p>
+          <p class="text-gray-600 mb-2"><strong>Fecha de Nacimiento:</strong> ${response.birthdate || 'No proporcionado'}</p>
+          <p class="text-gray-600 mb-2"><strong>LinkedIn:</strong> ${response.linkedin || 'No proporcionado'}</p>
+          
           <h5 class="font-semibold mt-4 mb-2">Educación:</h5>
-          <ul class="list-disc pl-5 mb-2">${(r.education && r.education.length)
-            ? r.education.map(ed => `<li>${esc(ed.title)} - ${esc(ed.institution)}${ed.year ? ' (' + esc(ed.year) + ')' : ''}</li>`).join('')
-            : '<li>No proporcionada</li>'}</ul>
-
+          <ul class="list-disc pl-5 mb-2">
+            ${response.education.map(ed => `<li>${ed.title} - ${ed.institution} (${ed.year})</li>`).join('') || '<li>No proporcionada</li>'}
+          </ul>
+          
           <h5 class="font-semibold mt-4 mb-2">Experiencia Laboral:</h5>
-          <ul class="list-disc pl-5 mb-2">${(r.experience && r.experience.length)
-            ? r.experience.map(exp => `<li>${esc(exp.position)} en ${esc(exp.company)}${exp.period ? ' (' + esc(exp.period) + ')' : ''}</li>`).join('')
-            : '<li>No proporcionada</li>'}</ul>
-
+          <ul class="list-disc pl-5 mb-2">
+            ${response.experience.map(exp => `<li>${exp.position} en ${exp.company} (${exp.period})</li>`).join('') || '<li>No proporcionada</li>'}
+          </ul>
+          
           <h5 class="font-semibold mt-4 mb-2">Cursos Realizados:</h5>
-          <ul class="list-disc pl-5 mb-2">${(r.courses && r.courses.length)
-            ? r.courses.map(c => `<li>${esc(c.name)} - ${esc(c.institution)}${c.year ? ' (' + esc(c.year) + ')' : ''}</li>`).join('')
-            : '<li>No proporcionados</li>'}</ul>
-
+          <ul class="list-disc pl-5 mb-2">
+            ${response.courses.map(course => `<li>${course.name} - ${course.institution} (${course.year})</li>`).join('') || '<li>No proporcionados</li>'}
+          </ul>
+          
           <h5 class="font-semibold mt-4 mb-2">Habilidades:</h5>
-          <ul class="list-disc pl-5 mb-2">${(r.skills && r.skills.length)
-            ? r.skills.map(s => `<li>${esc(s)}</li>`).join('')
-            : '<li>No proporcionadas</li>'}</ul>
-
-          <div class="mt-4 space-x-2">
-            <button class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600" onclick="downloadSingleResponse(${i})">Descargar PDF Individual</button>
-            <button class="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600" onclick="viewResume(${i})">Ver Currículum</button>
+          <ul class="list-disc pl-5 mb-2">
+            ${response.skills.map(skill => `<li>${skill}</li>`).join('') || '<li>No proporcionadas</li>'}
+          </ul>
+          
+          <div class="mt-4">
+            <button onclick="downloadSingleResponse(${index})" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 mr-2">Descargar PDF Individual</button>
+            <button onclick="viewResume(${index})" class="bg-green-500 text-white px-4 py-2 rounded-md hover:bg-green-600">Ver Currículum</button>
           </div>
         `;
-        list.appendChild(wrap);
+        listContainer.appendChild(responseDiv);
       });
     }
 
-    function downloadAdminCSV() {
-      const responses = getResponses();
-      if (!responses.length) return alert('No hay respuestas para exportar.');
+    // Función para descargar Excel de todas las respuestas (simulado)
+    function downloadAdminExcel() {
+      const responses = JSON.parse(localStorage.getItem('lbv_responses') || '[]');
+      if (responses.length === 0) {
+        alert('No hay respuestas para exportar.');
+        return;
+      }
 
-      const headers = ['ID','Nombre','Email','Teléfono','Dirección','Educación','Experiencia','Cursos','Habilidades'];
-      const rows = responses.map((r, i) => ([
-        i + 1,
-        r.name || '',
-        r.email || '',
-        r.phone || '',
-        r.address || '',
-        (r.education||[]).map(ed => `${ed.title} - ${ed.institution}`).join('; '),
-        (r.experience||[]).map(exp => `${exp.position} - ${exp.company}`).join('; '),
-        (r.courses||[]).map(c => `${c.name} - ${c.institution}`).join('; '),
-        (r.skills||[]).join('; ')
-      ]));
+      // Simular descarga de Excel (en un entorno real, usarías SheetJS)
+      const data = responses.map((response, index) => ({
+        'ID': index + 1,
+        'Nombre': response.name,
+        'Email': response.email,
+        'Teléfono': response.phone,
+        'Educación': response.education.map(ed => `${ed.title} - ${ed.institution}`).join('; '),
+        'Experiencia': response.experience.map(exp => `${exp.position} - ${exp.company}`).join('; '),
+        'Cursos': response.courses.map(course => `${course.name} - ${course.institution}`).join('; '),
+        'Habilidades': response.skills.join('; ')
+      }));
 
-      const csv = [headers, ...rows]
-        .map(row => row.map(v => '"' + String(v).replaceAll('"','""') + '"').join(','))
-        .join('\n');
-
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'respuestas_clientes.csv';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      // Crear enlace de descarga simulado
+      const csvContent = "data:text/csv;charset=utf-8," + 
+        "ID,Nombre,Email,Teléfono,Educación,Experiencia,Cursos,Habilidades\n" +
+        data.map(row => Object.values(row).map(value => `"${value}"`).join(',')).join('\n');
+      
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', 'respuestas_clientes.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
     }
 
+    // Función para descargar PDF individual
     function downloadSingleResponse(index) {
-      const responses = getResponses();
-      const r = responses[index];
-      const temp = document.createElement('div');
-      temp.innerHTML = renderResume(r);
-      temp.style.position = 'fixed';
-      temp.style.left = '-9999px';
-      document.body.appendChild(temp);
+      const responses = JSON.parse(localStorage.getItem('lbv_responses') || '[]');
+      const response = responses[index];
+      
+      const resumeHTML = `
+        <div class="resume">
+          <header class="text-center border-b-2 border-gray-300 pb-4 mb-8">
+            <h1 class="text-3xl font-bold title-font">${response.name || 'Nombre'}</h1>
+            <p class="text-gray-600">${response.email || ''} | ${response.phone || ''} | ${response.address || ''}${response.birthdate ? ` | Fecha de Nacimiento: ${response.birthdate}` : ''}</p>
+            ${response.linkedin ? `<p class="text-gray-600">${response.linkedin}</p>` : ''}
+          </header>
 
-      if (!window.html2pdf) { alert('Librería de PDF no cargada.'); return; }
+          <section class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 title-font">Educación</h2>
+            ${response.education.map(ed => `
+              <div class="mb-4">
+                <h3 class="font-semibold">${ed.title}</h3>
+                <p class="text-gray-600">${ed.institution} - ${ed.year}</p>
+              </div>
+            `).join('') || '<p class="text-gray-500 italic">No se agregó educación</p>'}
+          </section>
+
+          <section class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 title-font">Experiencia Laboral</h2>
+            ${response.experience.map(exp => `
+              <div class="mb-4">
+                <h3 class="font-semibold">${exp.position}</h3>
+                <p class="text-gray-600">${exp.company} - ${exp.period}</p>
+              </div>
+            `).join('') || '<p class="text-gray-500 italic">No se agregó experiencia</p>'}
+          </section>
+
+          <section class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 title-font">Cursos Realizados</h2>
+            ${response.courses.map(course => `
+              <div class="mb-4">
+                <h3 class="font-semibold">${course.name}</h3>
+                <p class="text-gray-600">${course.institution} - ${course.year}</p>
+              </div>
+            `).join('') || '<p class="text-gray-500 italic">No se agregaron cursos</p>'}
+          </section>
+
+          <section>
+            <h2 class="text-2xl font-semibold mb-4 title-font">Habilidades</h2>
+            <div class="flex flex-wrap gap-2">
+              ${response.skills.map(skill => `<span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">${skill}</span>`).join('') || '<p class="text-gray-500 italic">No se agregaron habilidades</p>'}
+            </div>
+          </section>
+        </div>
+      `;
+
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = resumeHTML;
+      tempDiv.style.position = 'absolute';
+      tempDiv.style.left = '-9999px';
+      document.body.appendChild(tempDiv);
+
       const opt = {
-        margin: 0.5,
-        filename: `curriculum_${(r.name||'cliente').replace(/\s+/g,'_')}.pdf`,
+        margin: 1,
+        filename: `curriculum_${response.name.replace(/\s+/g, '_') || 'cliente'}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2 },
         jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
       };
-      window.html2pdf().set(opt).from(temp).save().then(() => temp.remove());
+      html2pdf().set(opt).from(tempDiv).save().then(() => {
+        document.body.removeChild(tempDiv);
+      });
     }
 
+    // Función para ver currículum individual
     function viewResume(index) {
-      const responses = getResponses();
-      const r = responses[index];
-      $('#resume-preview').innerHTML = renderResume(r);
-      showSection('preview');
+      const responses = JSON.parse(localStorage.getItem('lbv_responses') || '[]');
+      const response = responses[index];
+      
+      const resumeHTML = `
+        <div class="resume">
+          <header class="text-center border-b-2 border-gray-300 pb-4 mb-8">
+            <h1 class="text-3xl font-bold title-font">${response.name || 'Nombre'}</h1>
+            <p class="text-gray-600">${response.email || ''} | ${response.phone || ''} | ${response.address || ''}${response.birthdate ? ` | Fecha de Nacimiento: ${response.birthdate}` : ''}</p>
+            ${response.linkedin ? `<p class="text-gray-600">${response.linkedin}</p>` : ''}
+          </header>
+
+          <section class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 title-font">Educación</h2>
+            ${response.education.map(ed => `
+              <div class="mb-4">
+                <h3 class="font-semibold">${ed.title}</h3>
+                <p class="text-gray-600">${ed.institution} - ${ed.year}</p>
+              </div>
+            `).join('') || '<p class="text-gray-500 italic">No se agregó educación</p>'}
+          </section>
+
+          <section class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 title-font">Experiencia Laboral</h2>
+            ${response.experience.map(exp => `
+              <div class="mb-4">
+                <h3 class="font-semibold">${exp.position}</h3>
+                <p class="text-gray-600">${exp.company} - ${exp.period}</p>
+              </div>
+            `).join('') || '<p class="text-gray-500 italic">No se agregó experiencia</p>'}
+          </section>
+
+          <section class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 title-font">Cursos Realizados</h2>
+            ${response.courses.map(course => `
+              <div class="mb-4">
+                <h3 class="font-semibold">${course.name}</h3>
+                <p class="text-gray-600">${course.institution} - ${course.year}</p>
+              </div>
+            `).join('') || '<p class="text-gray-500 italic">No se agregaron cursos</p>'}
+          </section>
+
+          <section>
+            <h2 class="text-2xl font-semibold mb-4 title-font">Habilidades</h2>
+            <div class="flex flex-wrap gap-2">
+              ${response.skills.map(skill => `<span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">${skill}</span>`).join('') || '<p class="text-gray-500 italic">No se agregaron habilidades</p>'}
+            </div>
+          </section>
+        </div>
+      `;
+
+      document.getElementById('resume-preview').innerHTML = resumeHTML;
+      document.getElementById('preview').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('preview').classList.remove('hidden');
     }
 
-    // Si se navega directo a #admin, abrir admin
-    if (location.hash === '#admin') showSection('admin');
+    function addEducation() {
+      const container = document.getElementById('education-container');
+      const div = document.createElement('div');
+      div.className = 'flex gap-4';
+      div.innerHTML = `
+        <input type="text" placeholder="Título (ej. Licenciatura en Administración)" class="flex-1 p-3 border border-gray-300 rounded-md">
+        <input type="text" placeholder="Institución" class="flex-1 p-3 border border-gray-300 rounded-md">
+        <input type="text" placeholder="Año de Graduación" class="w-24 p-3 border border-gray-300 rounded-md">
+        <button type="button" onclick="removeEducation(this)" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
+      `;
+      container.appendChild(div);
+      educationCount++;
+    }
+
+    function removeEducation(button) {
+      button.parentElement.remove();
+    }
+
+    function addExperience() {
+      const container = document.getElementById('experience-container');
+      const div = document.createElement('div');
+      div.className = 'flex gap-4';
+      div.innerHTML = `
+        <input type="text" placeholder="Puesto" class="flex-1 p-3 border border-gray-300 rounded-md">
+        <input type="text" placeholder="Empresa" class="flex-1 p-3 border border-gray-300 rounded-md">
+        <input type="text" placeholder="Período (ej. 2020-2023)" class="w-32 p-3 border border-gray-300 rounded-md">
+        <button type="button" onclick="removeExperience(this)" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
+      `;
+      container.appendChild(div);
+      experienceCount++;
+    }
+
+    function removeExperience(button) {
+      button.parentElement.remove();
+    }
+
+    function addCourse() {
+      const container = document.getElementById('courses-container');
+      const div = document.createElement('div');
+      div.className = 'flex gap-4';
+      div.innerHTML = `
+        <input type="text" placeholder="Nombre del Curso (ej. Marketing Digital)" class="flex-1 p-3 border border-gray-300 rounded-md">
+        <input type="text" placeholder="Institución" class="flex-1 p-3 border border-gray-300 rounded-md">
+        <input type="text" placeholder="Año de Finalización" class="w-24 p-3 border border-gray-300 rounded-md">
+        <button type="button" onclick="removeCourse(this)" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
+      `;
+      container.appendChild(div);
+      coursesCount++;
+    }
+
+    function removeCourse(button) {
+      button.parentElement.remove();
+    }
+
+    function addSkill() {
+      const container = document.getElementById('skills-container');
+      const div = document.createElement('div');
+      div.className = 'flex gap-4';
+      div.innerHTML = `
+        <input type="text" placeholder="Habilidad (ej. JavaScript)" class="flex-1 p-3 border border-gray-300 rounded-md">
+        <button type="button" onclick="removeSkill(this)" class="bg-red-500 text-white px-4 py-3 rounded-md">Eliminar</button>
+      `;
+      container.appendChild(div);
+      skillsCount++;
+    }
+
+    function removeSkill(button) {
+      button.parentElement.remove();
+    }
+
+    function generateResume() {
+      // Recopilar datos
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const birthdate = document.getElementById('birthdate').value;
+      const linkedin = document.getElementById('linkedin').value;
+
+      // Educación
+      const educationInputs = document.querySelectorAll('#education-container input');
+      const education = [];
+      for (let i = 0; i < educationInputs.length; i += 3) {
+        if (educationInputs[i].value.trim()) {
+          education.push({
+            title: educationInputs[i].value,
+            institution: educationInputs[i + 1].value,
+            year: educationInputs[i + 2].value
+          });
+        }
+      }
+
+      // Experiencia
+      const experienceInputs = document.querySelectorAll('#experience-container input');
+      const experience = [];
+      for (let i = 0; i < experienceInputs.length; i += 3) {
+        if (experienceInputs[i].value.trim()) {
+          experience.push({
+            position: experienceInputs[i].value,
+            company: experienceInputs[i + 1].value,
+            period: experienceInputs[i + 2].value
+          });
+        }
+      }
+
+      // Cursos
+      const courseInputs = document.querySelectorAll('#courses-container input');
+      const courses = [];
+      for (let i = 0; i < courseInputs.length; i += 3) {
+        if (courseInputs[i].value.trim()) {
+          courses.push({
+            name: courseInputs[i].value,
+            institution: courseInputs[i + 1].value,
+            year: courseInputs[i + 2].value
+          });
+        }
+      }
+
+      // Habilidades
+      const skillInputs = document.querySelectorAll('#skills-container input');
+      const skills = Array.from(skillInputs).map(input => input.value).filter(skill => skill.trim());
+
+      // Guardar respuesta en localStorage (opcional, para compatibilidad)
+      const responseData = {
+        name,
+        email,
+        phone,
+        address,
+        birthdate,
+        linkedin,
+        education,
+        experience,
+        courses,
+        skills,
+        timestamp: new Date().toISOString()
+      };
+
+      // Enviar datos a Google Sheets
+      fetch('https://script.google.com/macros/s/AKfycbzoBXdaaa6F9Se-Zkx1PXzGNwAtHJoBt5GuXNn319PLsg_d-lysxAG0L37JBTDDFAsN/exec', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(responseData),
+      })
+      .then(response => {
+        if (!response.ok) throw new Error('Error al enviar a Google Sheets');
+        return response.text();
+      })
+      .then(result => {
+        console.log('Datos enviados a Google Sheets:', result);
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('Error al guardar en Google Sheets, pero la vista previa se generó.');
+      });
+
+      // Generar HTML del currículum para vista previa
+      let resumeHTML = `
+        <div class="resume">
+          <header class="text-center border-b-2 border-gray-300 pb-4 mb-8">
+            <h1 class="text-3xl font-bold title-font">${name || 'Nombre'}</h1>
+            <p class="text-gray-600">${email || ''} | ${phone || ''} | ${address || ''}${birthdate ? ` | Fecha de Nacimiento: ${birthdate}` : ''}</p>
+            ${linkedin ? `<p class="text-gray-600">${linkedin}</p>` : ''}
+          </header>
+
+          <section class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 title-font">Educación</h2>
+            ${education.map(ed => `
+              <div class="mb-4">
+                <h3 class="font-semibold">${ed.title}</h3>
+                <p class="text-gray-600">${ed.institution} - ${ed.year}</p>
+              </div>
+            `).join('') || '<p class="text-gray-500 italic">No se agregó educación</p>'}
+          </section>
+
+          <section class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 title-font">Experiencia Laboral</h2>
+            ${experience.map(exp => `
+              <div class="mb-4">
+                <h3 class="font-semibold">${exp.position}</h3>
+                <p class="text-gray-600">${exp.company} - ${exp.period}</p>
+              </div>
+            `).join('') || '<p class="text-gray-500 italic">No se agregó experiencia</p>'}
+          </section>
+
+          <section class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4 title-font">Cursos Realizados</h2>
+            ${courses.map(course => `
+              <div class="mb-4">
+                <h3 class="font-semibold">${course.name}</h3>
+                <p class="text-gray-600">${course.institution} - ${course.year}</p>
+              </div>
+            `).join('') || '<p class="text-gray-500 italic">No se agregaron cursos</p>'}
+          </section>
+
+          <section>
+            <h2 class="text-2xl font-semibold mb-4 title-font">Habilidades</h2>
+            <div class="flex flex-wrap gap-2">
+              ${skills.map(skill => `<span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">${skill}</span>`).join('') || '<p class="text-gray-500 italic">No se agregaron habilidades</p>'}
+            </div>
+          </section>
+        </div>
+      `;
+
+      document.getElementById('resume-preview').innerHTML = resumeHTML;
+      document.getElementById('preview').classList.remove('hidden');
+      document.getElementById('preview').scrollIntoView({ behavior: 'smooth' });
+
+      alert('Respuestas enviadas con éxito. Su currículum ha sido generado.');
+    }
+
+    function downloadPDF() {
+      const element = document.getElementById('resume-preview');
+      const opt = {
+        margin: 1,
+        filename: 'curriculum.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+
+    function togglePreview() {
+      document.getElementById('preview').classList.add('hidden');
+      document.getElementById('form').scrollIntoView({ behavior: 'smooth' });
+    }
   </script>
 </body>
 </html>
